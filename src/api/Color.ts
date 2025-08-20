@@ -4,6 +4,8 @@ import type { Hsl, Color, ColorCache } from '../types/index';
 // Create a color cache to store fetched colors
 const colorCache: ColorCache = {};
 
+const host: string = 'https://www.thecolorapi.com';
+
 export default {
   async getColor(hsl: Hsl): Promise<Color> {
     // If color has already been fetched, return from cache
@@ -18,7 +20,7 @@ export default {
 
     let response;
     try {
-      response = await axios.get(endpoint);
+      response = await axios.get(host + endpoint);
     } catch (error) {
       if (axios.isAxiosError(error)) {
         console.error('Error fetching color:', error.message);
